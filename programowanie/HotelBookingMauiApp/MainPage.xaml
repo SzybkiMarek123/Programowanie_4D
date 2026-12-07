@@ -6,7 +6,7 @@
              BindingContext="{x:Reference thispage}">
 
     <ScrollView>
-        <StackLayout Orientation="Vertical">
+        <StackLayout Orientation="Vertical" BackgroundColor="Bisque">
             <Label Text="Imie i nazwisko:"/>
             <Entry Text="{Binding ImieINazwisko, Mode=TwoWay}"/>
             <Label Text="Adres e-mail:"/>

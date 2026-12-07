@@ -6,7 +6,7 @@
              BindingContext="{x:Reference thisPage}">
 
     <ScrollView>
-        <VerticalStackLayout>
+        <VerticalStackLayout BackgroundColor="Bisque">
             <Label Text="Nazwa produktu:"/>
             <Entry Text="{Binding NazwaProduktu, Mode=TwoWay}"/>
             <Label Text="Cena za sztukę:"/>

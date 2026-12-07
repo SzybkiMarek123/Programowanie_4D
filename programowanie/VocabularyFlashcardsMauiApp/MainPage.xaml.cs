@@ -37,8 +37,8 @@ namespace VocabularyFlashcardsMauiApp
             }
         }
 
-        public ICommand Tlumaczenie { get; set; }
-        public ICommand Reset { get; set; }
+        public Command Tlumaczenie { get; set; }
+        public Command Reset { get; set; }
 
         public MainPage()
         {
