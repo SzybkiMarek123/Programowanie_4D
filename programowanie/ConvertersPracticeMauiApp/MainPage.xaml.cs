@@ -39,6 +39,9 @@ W szablonie elementu wyświetl tytuł i komunikat „Dostępna” albo „Wypoż
 
 */
 
+using System.Collections.ObjectModel;
+using ConvertersPracticeMauiApp.Data;
+
 namespace ConvertersPracticeMauiApp
 {
     public partial class MainPage : ContentPage
@@ -55,6 +58,13 @@ namespace ConvertersPracticeMauiApp
             get { return tekstZ2; }
             set { tekstZ2 = value; OnPropertyChanged(); }
         }
+        public ObservableCollection<Ksiazka> Ksiazki { get; set; } = new ObservableCollection<Ksiazka>
+        {
+            new Ksiazka("Pan Tadeusz", true),
+            new Ksiazka("Lalka", false),
+            new Ksiazka("Kamienie na szaniec", true)
+        };
+
         public MainPage()
         {
             InitializeComponent();

@@ -11,7 +11,16 @@ namespace ConvertersPracticeMauiApp.Converters
     {
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            throw new NotImplementedException();
+            bool widocznosc = (bool)value;
+
+            if (widocznosc == true)
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
         }
 
         public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

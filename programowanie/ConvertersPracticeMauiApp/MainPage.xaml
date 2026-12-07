@@ -9,6 +9,8 @@
         <converters:ConverterZ1 x:Key="ConverterZ1"/>
         <converters:ConverterZ2 x:Key="ConverterZ2"/>
         <converters:ConverterZ3 x:Key="ConverterZ3"/>
+        <converters:ConverterZ4 x:Key="ConverterZ4"/>
+        <converters:ConverterZ9 x:Key="ConverterZ9"/>
     </ContentPage.Resources>
 
     <ScrollView>
@@ -28,7 +30,7 @@
             <ProgressBar
                 BackgroundColor="Wheat"
                 ProgressColor="LightYellow"
-                Progress="{Binding Value, Source={x:Reference StepperZ1},  Converter={x:StaticResource ConverterZ1}}"/>
+                Progress="{Binding Value, Source={x:Reference StepperZ1}, Converter={x:StaticResource ConverterZ1}}"/>
             <Label
                 Text="2. Formularz zgłoszenia usterki"
                 FontSize="30"/>
@@ -39,7 +41,7 @@
                 Background="wheat"
                 TextColor="Black"
                 Text="Wyślij zgłoszenie"
-                IsEnabled="{Binding Text, Source={x:Reference EditorZ2},  Converter={x:StaticResource ConverterZ2}}"
+                IsEnabled="{Binding Text, Source={x:Reference EditorZ2}, Converter={x:StaticResource ConverterZ2}}"
                 />
             <Label
              Text="3. Wybór adresu dostawy"
@@ -50,10 +52,44 @@
             <Label
                 Text="Użyj zapisanego adresu"/>
             <CheckBox
-                IsChecked="{Binding NieWiemCoTuSieDzieje}"
+                IsChecked="True"
                 x:Name="checkBoxZ3"/>
             <Editor
-                IsVisible="{Binding IsChecked, Source={x:Reference checkBoxZ3},  Converter={x:StaticResource ConverterZ3}}"/>
+                IsVisible="{Binding IsChecked, Source={x:Reference checkBoxZ3},Converter={x:StaticResource ConverterZ3}}"/>
+
+            <Label Text="4. Dostosowanie wielkości tekstu"
+                   FontSize="30"/>
+
+            <Slider x:Name="SliderZ4"
+                    Minimum="50"
+                    Maximum="200"
+                    Value="100"/>
+            <Label Text="Bardzo ciekawy tekst o ciekawym programie komputerowym który ma bardzo ciekawe zastosowanie które moze byc ciekawie wykorzystane do bardzo ciekawych celów"
+                   FontSize="{Binding Value, Source={x:Reference SliderZ4}, Converter={x:StaticResource ConverterZ4}}"/>
+
+            <Label Text="9. Dostępność książek w bibliotece"
+                   FontSize="30"/>
+
+            <CollectionView ItemsSource="{Binding Ksiazki}"
+                            HeightRequest="250">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <VerticalStackLayout>
+
+                            <Label Text="{Binding Tytul}"
+                                   FontSize="20"/>
+
+                            <Label Text="{Binding Dostepna,Converter ={x:StaticResource ConverterZ9}}"/>
+
+                        </VerticalStackLayout>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
         </StackLayout>
     </ScrollView>
 
