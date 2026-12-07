@@ -43,23 +43,21 @@ namespace ConvertersPracticeMauiApp
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
-
+        private int ilePrzesylek;
+        public int IlePrzesylek 
+        {
+            get { return ilePrzesylek; }
+            set { ilePrzesylek = value; OnPropertyChanged(); }
+        }
+        private string tekstZ2;
+        public string TekstZ2
+        {
+            get { return tekstZ2; }
+            set { tekstZ2 = value; OnPropertyChanged(); }
+        }
         public MainPage()
         {
             InitializeComponent();
-        }
-
-        private void OnCounterClicked(object? sender, EventArgs e)
-        {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
         }
     }
 }
