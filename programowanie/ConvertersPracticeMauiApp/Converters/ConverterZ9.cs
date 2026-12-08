@@ -17,9 +17,13 @@ namespace ConvertersPracticeMauiApp.Converters
             }
 
             if ((bool)value == true)
+            { 
                 return "Dostępna";
-
+            }
+            else
+            { 
             return "Wypożyczona";
+            }
         }
 
         public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
