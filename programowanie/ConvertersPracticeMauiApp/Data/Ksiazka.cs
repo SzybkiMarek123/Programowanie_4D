@@ -9,13 +9,6 @@ namespace ConvertersPracticeMauiApp.Data
     public class Ksiazka
     {
         public string Tytul { get; set; }
-
         public bool Dostepna { get; set; }
-
-        public Ksiazka(string tytul, bool dostepna)
-        {
-            Tytul = tytul;
-            Dostepna = dostepna;
-        }
     }
 }

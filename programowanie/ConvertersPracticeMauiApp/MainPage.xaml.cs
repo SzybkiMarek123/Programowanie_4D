@@ -58,15 +58,44 @@ namespace ConvertersPracticeMauiApp
             get { return tekstZ2; }
             set { tekstZ2 = value; OnPropertyChanged(); }
         }
-        public ObservableCollection<Ksiazka> Ksiazki { get; set; } = new ObservableCollection<Ksiazka>
+        public ObservableCollection<Ksiazka> Ksiazki { get; set; }
+        public ObservableCollection<string> PickerZ7Colletion { get; set; }
+        private string pickerZ7ColletionWybrany;
+        public string PickerZ7ColletionWybrany
         {
-            new Ksiazka("Pan Tadeusz", true),
-            new Ksiazka("Lalka", false),
-            new Ksiazka("Kamienie na szaniec", true)
-        };
-
+            get { return pickerZ7ColletionWybrany; }
+            set { pickerZ7ColletionWybrany = value; OnPropertyChanged(); }
+        }
         public MainPage()
         {
+            
+            Ksiazki = new ObservableCollection<Ksiazka>
+            {
+                new Ksiazka
+                {
+                    Tytul = "Ciekawa ksiazka 1",
+                    Dostepna = true
+                },
+
+                new Ksiazka
+                {
+                    Tytul = "Ciekawa ksiazka 2",
+                    Dostepna = true
+                },
+
+                new Ksiazka
+                {
+                    Tytul = "Ciekawa ksiazka 2",
+                    Dostepna = false
+                }
+            };
+            PickerZ7Colletion = new ObservableCollection<string>()
+        {
+            "Zwykły",
+            "Ważny",
+            "Pilny"
+        };
+            PickerZ7ColletionWybrany = PickerZ7Colletion.First();
             InitializeComponent();
         }
     }

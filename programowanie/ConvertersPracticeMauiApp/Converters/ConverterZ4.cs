@@ -11,10 +11,14 @@ namespace ConvertersPracticeMauiApp.Converters
     {
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
+            if (value == null)
+            {
+                return Binding.DoNothing;
+            }
 
-            double CiekawaWartosc = (double)value;
+            double CiekawaWartoscPowiekszenia = (double)value;
 
-            return CiekawaWartosc / 100.0 * 20.0;
+            return CiekawaWartoscPowiekszenia * 0.20;
         }
 
         public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

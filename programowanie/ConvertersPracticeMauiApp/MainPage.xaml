@@ -11,8 +11,8 @@
         <converters:ConverterZ3 x:Key="ConverterZ3"/>
         <converters:ConverterZ4 x:Key="ConverterZ4"/>
         <converters:ConverterZ9 x:Key="ConverterZ9"/>
+        <converters:ConverterZ7 x:Key="ConverterZ7"/>
     </ContentPage.Resources>
-
     <ScrollView>
         <StackLayout BackgroundColor="Bisque">
             <Label
@@ -47,7 +47,7 @@
              Text="3. Wybór adresu dostawy"
              FontSize="30"/>
             <Label
-                Text="Polna 3"
+                Text="Ciekawa 3"
                 FontSize="20"/>
             <Label
                 Text="Użyj zapisanego adresu"/>
@@ -56,41 +56,39 @@
                 x:Name="checkBoxZ3"/>
             <Editor
                 IsVisible="{Binding IsChecked, Source={x:Reference checkBoxZ3},Converter={x:StaticResource ConverterZ3}}"/>
-
             <Label Text="4. Dostosowanie wielkości tekstu"
                    FontSize="30"/>
-
             <Slider x:Name="SliderZ4"
                     Minimum="50"
                     Maximum="200"
                     Value="100"/>
             <Label Text="Bardzo ciekawy tekst o ciekawym programie komputerowym który ma bardzo ciekawe zastosowanie które moze byc ciekawie wykorzystane do bardzo ciekawych celów"
                    FontSize="{Binding Value, Source={x:Reference SliderZ4}, Converter={x:StaticResource ConverterZ4}}"/>
-
+            <Label Text="7. Priorytet zgłoszenia"
+                            FontSize="30"/>
+            <Picker
+                x:Name="PickerZ7"
+                ItemsSource="{Binding PickerZ7Colletion}"
+                SelectedItem="{Binding PickerZ7ColletionWybrany}"/>
+            <BoxView
+                HeightRequest="200"
+                WidthRequest="200"
+                x:Name="BoxVievZ7"
+                Color="{Binding SelectedItem,Source={x:Reference PickerZ7}, Converter={x:StaticResource ConverterZ7}}"/>
             <Label Text="9. Dostępność książek w bibliotece"
                    FontSize="30"/>
-
-            <CollectionView ItemsSource="{Binding Ksiazki}"
-                            HeightRequest="250">
-
+            <CollectionView ItemsSource="{Binding Ksiazki}">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-
                         <VerticalStackLayout>
-
                             <Label Text="{Binding Tytul}"
-                                   FontSize="20"/>
-
+                                   FontSize="20"
+                                   x:Name="Labelz9"/>
                             <Label Text="{Binding Dostepna,Converter ={x:StaticResource ConverterZ9}}"/>
-
                         </VerticalStackLayout>
-
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
-
             </CollectionView>
-
         </StackLayout>
     </ScrollView>
-
 </ContentPage>
